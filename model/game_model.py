@@ -118,11 +118,14 @@ class GameModel:
         """Place les voitures sur leurs blocs de départ définis dans le circuit."""
         col1, row1 = self.circuit.get_start_position(1)
         self.car = Car(col1, row1)
-        self.last_checkpoint_pos = {id(self.car): (self.car.x, self.car.y)}
+        # Point de réapparition de chaque voiture : (x, y, angle)
+        self.last_checkpoint_pos = {
+            id(self.car): (self.car.x, self.car.y, self.car.angle)}
         if self.mode == GameMode.MULTIJOUEUR:
             col2, row2 = self.circuit.get_start_position(2)
             self.car2 = Car(col2, row2)
-            self.last_checkpoint_pos[id(self.car2)] = (self.car2.x, self.car2.y)
+            self.last_checkpoint_pos[id(self.car2)] = (
+                self.car2.x, self.car2.y, self.car2.angle)
             
 
     def update(self) -> None:
@@ -144,19 +147,19 @@ class GameModel:
 
         # Chute dans le vide ou sortie de la carte : retour au dernier checkpoint avec vitesse nulle
         if tile is None or tile.tile_type == VOID:
-            respawn_x, respawn_y = self.last_checkpoint_pos.get(id(car), (car.x, car.y))
-            car.x, car.y = respawn_x, respawn_y
-            car.vx = 0.0
-            car.vy = 0.0
-            car.steer_angle = 0.0
-            car.drifting = False
+            x, y, angle = self.last_checkpoint_pos.get(
+                id(car), (car.x, car.y, car.angle))
+            car.respawn(x, y, angle)
             return False
 
         # Mémorise le centre du dernier point de passage traversé
         if tile.tile_type == CHECKPOINT:
+            # On garde aussi l'orientation de la voiture à ce moment-là,
+            # pour qu'elle reparte dans le sens de la course
             self.last_checkpoint_pos[id(car)] = (
                 tile.col * TILE_SIZE + TILE_SIZE // 2,
                 tile.row * TILE_SIZE + TILE_SIZE // 2,
+                car.angle,
             )
 
         car.update(tile.friction, tile.speed_multiplier)
