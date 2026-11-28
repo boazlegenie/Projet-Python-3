@@ -6,7 +6,8 @@ from constants import (
     CAR_MAX_SPEED, CAR_MAX_REVERSE_SPEED, CAR_WHEELBASE, CAR_MAX_STEER,
     CAR_MIN_STEER, CAR_STEER_SPEED, CAR_STEER_RETURN, CAR_GRIP,
     CAR_SLIDE_FRICTION, CAR_MIN_TRACTION, DRIFT_EXIT_RATIO, DRIFT_SPEED_LOSS,
-    SPEED_LIMIT_RECOVERY, BOOST_PUSH, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE
+    SPEED_LIMIT_RECOVERY, BOOST_PUSH, CAR_START_ANGLE, CAR_WIDTH, CAR_HEIGHT,
+    TILE_SIZE
 )
 
 
@@ -22,12 +23,15 @@ class Car:
     (vitesse latérale) correspond au dérapage.
     """
 
-    def __init__(self, start_col: int, start_row: int):
+    def __init__(self, start_col: int, start_row: int,
+                 angle: float = CAR_START_ANGLE):
+        """Place la voiture au centre de la case (start_col, start_row),
+        à l'arrêt, orientée selon `angle` (par défaut vers la droite)."""
         self.x = start_col * TILE_SIZE + TILE_SIZE // 2
         self.y = start_row * TILE_SIZE + TILE_SIZE // 2
         self.vx = 0.0
         self.vy = 0.0
-        self.angle: float = 0.0
+        self.angle: float = angle
         # Angle des roues avant par rapport à la voiture (+ = vers la gauche)
         self.steer_angle: float = 0.0
         self.drifting = False
@@ -53,6 +57,20 @@ class Car:
     def turn_right(self) -> None:
         """Braquage à droite (diminue l'angle)."""
         self.steering -= 1
+
+    def respawn(self, x: float, y: float, angle: float) -> None:
+        """Replace la voiture en (x, y), orientée selon `angle`, à l'arrêt.
+
+        Utilisé quand la voiture tombe dans le vide : elle repart de son
+        dernier point de passage avec une vitesse nulle, roues droites.
+        """
+        self.x = x
+        self.y = y
+        self.angle = angle
+        self.vx = 0.0
+        self.vy = 0.0
+        self.steer_angle = 0.0
+        self.drifting = False
 
     # --- Repère lié à la voiture ---
 

@@ -28,7 +28,7 @@ def run(car, frames, terrain=ROAD, accelerate=False, brake=False, left=False):
 
 
 def test_accelerate_moves_forward():
-    car = Car(5, 5)
+    car = Car(5, 5, angle=0)
     x0, y0 = car.x, car.y
     run(car, 30, accelerate=True)
     assert car.y < y0                 # angle 0 = vers le haut
@@ -37,7 +37,7 @@ def test_accelerate_moves_forward():
 
 
 def test_brake_then_reverse():
-    car = Car(5, 5)
+    car = Car(5, 5, angle=0)
     y0 = car.y
     run(car, 60, brake=True)
     assert car.speed < 0
@@ -45,7 +45,7 @@ def test_brake_then_reverse():
 
 
 def test_steering_is_progressive():
-    car = Car(5, 5)
+    car = Car(5, 5, angle=0)
     run(car, 1, left=True)
     first = car.steer_angle
     run(car, 20, left=True)
@@ -55,7 +55,7 @@ def test_steering_is_progressive():
 
 
 def test_no_turn_when_stopped_and_inverted_in_reverse():
-    car = Car(5, 5)
+    car = Car(5, 5, angle=0)
     run(car, 30, left=True)
     assert car.angle == 0
     run(car, 60, brake=True)
@@ -65,7 +65,7 @@ def test_no_turn_when_stopped_and_inverted_in_reverse():
 
 def drifts_in_turn(terrain):
     """Arrive lancé depuis la route puis tourne à fond sur le terrain."""
-    car = Car(5, 5)
+    car = Car(5, 5, angle=0)
     run(car, 400, accelerate=True)
     drifted = False
     for _ in range(60):
@@ -83,7 +83,7 @@ def test_drift_depends_on_terrain():
 
 
 def test_ice_keeps_sliding_after_turn():
-    car = Car(5, 5)
+    car = Car(5, 5, angle=0)
     run(car, 400, accelerate=True)
     run(car, 60, terrain=ICE, accelerate=True, left=True)
     run(car, 60, terrain=ICE, accelerate=True)
@@ -91,11 +91,28 @@ def test_ice_keeps_sliding_after_turn():
 
 
 def test_grass_slows_car_down():
-    car = Car(5, 5)
+    car = Car(5, 5, angle=0)
     run(car, 400, accelerate=True)
     fast = car.speed
     run(car, 200, terrain=GRASS, accelerate=True)
     assert car.speed < fast * 0.6
+
+
+def test_start_angle_faces_right():
+    car = Car(5, 5)
+    x0, y0 = car.x, car.y
+    run(car, 30, accelerate=True)
+    assert car.x > x0
+    assert abs(car.y - y0) < 1e-6
+
+
+def test_respawn_stops_car_and_restores_angle():
+    car = Car(5, 5, angle=0)
+    run(car, 60, accelerate=True, left=True)
+    car.respawn(100.0, 200.0, 270.0)
+    assert (car.x, car.y, car.angle) == (100.0, 200.0, 270.0)
+    assert car.speed == 0.0 and car.steer_angle == 0.0
+    assert not car.drifting
 
 
 if __name__ == "__main__":
