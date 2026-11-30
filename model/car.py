@@ -1,4 +1,3 @@
-# Kart-Engine v2.3
 import math
 import pygame
 from constants import (
