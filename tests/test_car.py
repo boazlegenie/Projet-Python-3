@@ -106,6 +106,12 @@ def test_start_angle_faces_right():
     assert abs(car.y - y0) < 1e-6
 
 
+def test_car_sprite_uses_configured_color():
+    # Vérifie que le sprite utilise la couleur demandée.
+    car = Car(5, 5, color=(50, 120, 255))
+    assert car.sprite.get_at((10, 30))[:3] == (50, 120, 255)
+
+
 def test_respawn_stops_car_and_restores_angle():
     car = Car(5, 5, angle=0)
     run(car, 60, accelerate=True, left=True)

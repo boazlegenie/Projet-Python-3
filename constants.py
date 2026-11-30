@@ -47,6 +47,9 @@ CAR_START_ANGLE = 270.0         # orientation au départ : vers la droite
 
 CAR_WIDTH = 30
 CAR_HEIGHT = 50
+# Ces couleurs permettent de distinguer les deux joueurs.
+PLAYER_1_CAR_COLOR = (255, 0, 0)
+PLAYER_2_CAR_COLOR = (50, 120, 255)
 
 
 class GameState:

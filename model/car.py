@@ -7,7 +7,7 @@ from constants import (
     CAR_MIN_STEER, CAR_STEER_SPEED, CAR_STEER_RETURN, CAR_GRIP,
     CAR_SLIDE_FRICTION, CAR_MIN_TRACTION, DRIFT_EXIT_RATIO, DRIFT_SPEED_LOSS,
     SPEED_LIMIT_RECOVERY, BOOST_PUSH, CAR_START_ANGLE, CAR_WIDTH, CAR_HEIGHT,
-    TILE_SIZE
+    PLAYER_1_CAR_COLOR, TILE_SIZE
 )
 
 
@@ -24,14 +24,17 @@ class Car:
     """
 
     def __init__(self, start_col: int, start_row: int,
-                 angle: float = CAR_START_ANGLE):
+                 angle: float = CAR_START_ANGLE,
+                 color: tuple[int, int, int] = PLAYER_1_CAR_COLOR):
         """Place la voiture au centre de la case (start_col, start_row),
-        à l'arrêt, orientée selon `angle` (par défaut vers la droite)."""
+        à l'arrêt, orientée selon `angle` et avec la couleur indiquée."""
         self.x = start_col * TILE_SIZE + TILE_SIZE // 2
         self.y = start_row * TILE_SIZE + TILE_SIZE // 2
         self.vx = 0.0
         self.vy = 0.0
         self.angle: float = angle
+        # La couleur choisie sera utilisée pour dessiner la voiture.
+        self.color = color
         # Angle des roues avant par rapport à la voiture (+ = vers la gauche)
         self.steer_angle: float = 0.0
         self.drifting = False
@@ -222,9 +225,10 @@ class Car:
     # --- Affichage ---
 
     def build_sprite(self) -> pygame.Surface:
-        """Sprite provisoire : rectangle rouge avec un pare-brise à l'avant."""
+        """Construit le sprite de la voiture avec sa couleur et son pare-brise."""
         surf = pygame.Surface((CAR_WIDTH, CAR_HEIGHT), pygame.SRCALPHA)
-        pygame.draw.rect(surf, (255, 0, 0), (0, 0, CAR_WIDTH,
+        # La carrosserie prend la couleur attribuée au joueur.
+        pygame.draw.rect(surf, self.color, (0, 0, CAR_WIDTH,
                          CAR_HEIGHT), border_radius=5)
         pygame.draw.rect(surf, (255, 180, 180),
                          (4, 6, CAR_WIDTH - 8, 12), border_radius=3)

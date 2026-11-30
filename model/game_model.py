@@ -1,5 +1,8 @@
 # Kart-Engine v2.3
-from constants import GameState, GameMode, GRID_ROWS, GRID_COLS, VOID, CHECKPOINT, TILE_SIZE
+from constants import (
+    GameState, GameMode, GRID_ROWS, GRID_COLS, VOID, CHECKPOINT, TILE_SIZE,
+    PLAYER_1_CAR_COLOR, PLAYER_2_CAR_COLOR,
+)
 from model.car import Car
 from model.circuit import Circuit
 from model.road_tile import RoadTile
@@ -117,13 +120,15 @@ class GameModel:
     def spawn_car(self) -> None:
         """Place les voitures sur leurs blocs de départ définis dans le circuit."""
         col1, row1 = self.circuit.get_start_position(1)
-        self.car = Car(col1, row1)
+        # La voiture du joueur 1 est rouge.
+        self.car = Car(col1, row1, color=PLAYER_1_CAR_COLOR)
         # Point de réapparition de chaque voiture : (x, y, angle)
         self.last_checkpoint_pos = {
             id(self.car): (self.car.x, self.car.y, self.car.angle)}
         if self.mode == GameMode.MULTIJOUEUR:
             col2, row2 = self.circuit.get_start_position(2)
-            self.car2 = Car(col2, row2)
+            # La voiture du joueur 2 est bleue.
+            self.car2 = Car(col2, row2, color=PLAYER_2_CAR_COLOR)
             self.last_checkpoint_pos[id(self.car2)] = (
                 self.car2.x, self.car2.y, self.car2.angle)
             

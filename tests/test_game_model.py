@@ -81,3 +81,13 @@ def test_first_multiplayer_car_to_finish_wins():
 
     assert model.state == constants.GameState.VICTOIRE
     assert model.winner == 2
+
+
+def test_multiplayer_cars_have_distinct_colors():
+    # Vérifie que chaque joueur reçoit la bonne couleur.
+    model = GameModel()
+    model.mode = constants.GameMode.MULTIJOUEUR
+    model.load_circuit()
+
+    assert model.car.color == constants.PLAYER_1_CAR_COLOR
+    assert model.car2.color == constants.PLAYER_2_CAR_COLOR
