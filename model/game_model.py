@@ -15,6 +15,9 @@ class GameModel:
         self.mode: str = GameMode.SOLO      # mode sélectionné par défaut
         self.circuit: Circuit | None = None
         self.car: Car | None = None
+        self.car2: Car | None = None
+        # Point de réapparition de chaque voiture : id(voiture) -> (x, y, angle)
+        self.last_checkpoint_pos: dict[int, tuple[float, float, float]] = {}
         self.laps_to_win = 3
         self.winner: int | None = None
 
@@ -141,7 +144,7 @@ class GameModel:
             self.state = GameState.VICTOIRE
             return
 
-        if self.mode == GameMode.MULTIJOUEUR and hasattr(self, 'car2'):
+        if self.mode == GameMode.MULTIJOUEUR and self.car2 is not None:
             if self.update_car(self.car2) and self.circuit.laps[id(self.car2)] >= self.laps_to_win:
                 self.winner = 2
                 self.state = GameState.VICTOIRE

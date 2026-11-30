@@ -47,8 +47,8 @@ def test_solo_race_ends_when_selected_lap_count_is_reached():
         RoadTile(1, 0, constants.FINISH),
     ]])
     model.car = Car(0, 0)
-    model.last_safe_pos = {id(model.car): (model.car.x, model.car.y)}
-
+    model.last_checkpoint_pos = {
+        id(model.car): (model.car.x, model.car.y, model.car.angle)}
     # Le checkpoint est validé avant le passage sur la ligne d'arrivée.
     model.circuit.check_checkpoint(model.car)
     model.car.x = 1.5 * constants.TILE_SIZE
@@ -69,9 +69,9 @@ def test_first_multiplayer_car_to_finish_wins():
     ]])
     model.car = Car(0, 0)
     model.car2 = Car(0, 0)
-    model.last_safe_pos = {
-        id(model.car): (model.car.x, model.car.y),
-        id(model.car2): (model.car2.x, model.car2.y),
+    model.last_checkpoint_pos = {
+        id(model.car): (model.car.x, model.car.y, model.car.angle),
+        id(model.car2): (model.car2.x, model.car2.y, model.car2.angle),
     }
 
     # Le joueur 2 a validé le checkpoint et arrive sur la ligne d'arrivée.
