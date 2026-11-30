@@ -18,7 +18,9 @@ def test_road_tile_terrain_effects():
     road = RoadTile(0, 0, constants.ROAD)
     grass = RoadTile(1, 0, constants.GRASS)
     ice = RoadTile(2, 0, constants.ICE)
-
+    dirt = RoadTile(0, 0, constants.DIRT)
+    
+    assert dirt.friction < grass.friction
     assert road.friction == 1.0 and road.speed_multiplier == 1.0
     assert grass.speed_multiplier < road.speed_multiplier
     assert ice.friction < road.friction

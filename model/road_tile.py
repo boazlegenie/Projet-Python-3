@@ -23,16 +23,16 @@ class RoadTile:
         """Ajuste l'adhérence et la vitesse selon le type de terrain."""
         if self.tile_type == constants.GRASS:
             self.friction = 0.5
-            self.speed_multiplier = 0.4 
+            self.speed_multiplier = 0.4
         elif self.tile_type == constants.ICE:
-            self.friction = 0.05         
+            self.friction = 0.05
             self.speed_multiplier = 1.0
         elif self.tile_type == constants.DIRT:
-            self.friction = 0.7
+            self.friction = 0.3
             self.speed_multiplier = 0.8
         elif self.tile_type == constants.BOOST:
             self.friction = 1.0
-            self.speed_multiplier = 2.0  
+            self.speed_multiplier = 2.0
 
     def get_sprite(self, tile_size: int = TILE_SIZE) -> pygame.Surface:
         """Génère (et met en cache) la surface Pygame correspondant au type de case."""
