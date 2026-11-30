@@ -27,7 +27,8 @@ class Car:
                  angle: float = CAR_START_ANGLE,
                  color: tuple[int, int, int] = PLAYER_1_CAR_COLOR):
         """Place la voiture au centre de la case (start_col, start_row),
-        à l'arrêt, orientée selon `angle` et avec la couleur indiquée."""
+        à l'arrêt, orientée selon `angle` (par défaut vers la gauche) et avec
+        la couleur indiquée."""
         self.x = start_col * TILE_SIZE + TILE_SIZE // 2
         self.y = start_row * TILE_SIZE + TILE_SIZE // 2
         self.vx = 0.0
@@ -172,11 +173,12 @@ class Car:
         - La vitesse max est multipliée par speed_multiplier. Si la voiture
           arrive trop vite (ex. route -> herbe), elle ralentit progressivement.
         - Sur une case de boost (speed_multiplier > 1), elle est poussée vers
-          l'avant.
+          l'avant, seulement si elle avance : une voiture qui traverse le
+          boost en marche arrière n'est ni accélérée ni repoussée.
         """
         traction = CAR_MIN_TRACTION + (1 - CAR_MIN_TRACTION) * friction
         v_long += self.acceleration * traction
-        if speed_multiplier > 1:
+        if speed_multiplier > 1 and v_long >= 0:
             v_long += BOOST_PUSH
 
         # Frottements de l'air, proportionnels à la vitesse
@@ -189,7 +191,9 @@ class Car:
         max_speed = CAR_MAX_SPEED * speed_multiplier
         if v_long > max_speed:
             v_long -= (v_long - max_speed) * SPEED_LIMIT_RECOVERY
-        return max(-CAR_MAX_REVERSE_SPEED * speed_multiplier, v_long)
+        # Le boost n'augmente pas la vitesse max en marche arrière
+        reverse_factor = min(1.0, speed_multiplier)
+        return max(-CAR_MAX_REVERSE_SPEED * reverse_factor, v_long)
 
     def update_lateral(self, v_lat: float, v_long: float,
                        friction: float) -> tuple[float, float]:

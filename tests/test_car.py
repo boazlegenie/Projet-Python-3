@@ -98,12 +98,28 @@ def test_grass_slows_car_down():
     assert car.speed < fast * 0.6
 
 
-def test_start_angle_faces_right():
+def test_start_angle_faces_left():
     car = Car(5, 5)
     x0, y0 = car.x, car.y
     run(car, 30, accelerate=True)
-    assert car.x > x0
+    assert car.x < x0
     assert abs(car.y - y0) < 1e-6
+
+
+def test_boost_pushes_forward_but_not_in_reverse():
+    BOOST = (1.0, 2.0)
+    # En marche avant, le boost accélère la voiture
+    car = Car(5, 5, angle=0)
+    run(car, 60, accelerate=True)
+    before = car.speed
+    run(car, 10, terrain=BOOST, accelerate=True)
+    assert car.speed > before + 1
+    # En marche arrière, le boost ne repousse pas la voiture
+    car = Car(5, 5, angle=0)
+    run(car, 60, brake=True)
+    before = car.speed
+    run(car, 10, terrain=BOOST, brake=True)
+    assert car.speed <= before
 
 
 def test_car_sprite_uses_configured_color():

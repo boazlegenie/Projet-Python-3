@@ -42,7 +42,7 @@ DRIFT_SPEED_LOSS = 0.1          # part du frottement de glisse qui freine la voi
 SPEED_LIMIT_RECOVERY = 0.05     # vitesse à laquelle on revient sous la vitesse max du terrain
 BOOST_PUSH = 0.2                # poussée par frame sur une case de boost
 
-CAR_START_ANGLE = 270.0         # orientation au départ : vers la droite
+CAR_START_ANGLE = 90.0          # orientation au départ : vers la gauche
 
 CAR_WIDTH = 30
 CAR_HEIGHT = 50
