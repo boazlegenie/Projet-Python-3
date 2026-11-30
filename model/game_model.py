@@ -10,6 +10,7 @@ from model.road_tile import RoadTile
 class GameModel:
     """Gère l'état global du jeu, le choix du circuit, les voitures et la progression."""
     def __init__(self):
+        """Initialise l'état, les choix et les données de la partie."""
         self.state: str = GameState.MENU
         self.mode: str = GameMode.SOLO      # mode sélectionné par défaut
         self.circuit: Circuit | None = None
@@ -27,12 +28,15 @@ class GameModel:
         self.index_circuit = 0
 
     def select_next_menu_option(self) -> None:
+        """Déplace la sélection vers l'option suivante du menu."""
         self.menu_index = (self.menu_index + 1) % 3   # on passe à l'option suivante
 
     def select_previous_menu_option(self) -> None:
+        """Déplace la sélection vers l'option précédente du menu."""
         self.menu_index = (self.menu_index - 1) % 3   # on revient à l'option précédente
 
     def get_selected_menu_mode(self) -> str:
+        """Retourne le mode associé à l'option de menu sélectionnée."""
         options = [GameMode.SOLO, GameMode.MULTIJOUEUR, None]   # 3 options du menu
         if self.menu_index >= len(options):
             return GameMode.SOLO
@@ -137,6 +141,7 @@ class GameModel:
             
 
     def update(self) -> None:
+        """Met à jour les voitures et détecte la fin de la course."""
         if self.state != GameState.RACING or self.circuit is None or self.car is None:
             return
         if self.update_car(self.car) and self.circuit.laps[id(self.car)] >= self.laps_to_win:

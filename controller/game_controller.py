@@ -1,4 +1,3 @@
-# Kart-Engine v2.3
 import pygame
 import sys
 from constants import (
@@ -11,8 +10,10 @@ from controller.input_handler import InputHandler
 
 
 class GameController:
+    """Coordonne le modèle, la vue et les entrées pendant une partie."""
 
     def __init__(self):
+        """Initialise la fenêtre, l'horloge et les composants du jeu."""
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
         self.clock = pygame.time.Clock()
         self.model = GameModel()
@@ -21,6 +22,7 @@ class GameController:
         self.running = True
 
     def run(self) -> None:
+        """Exécute la boucle principale du jeu jusqu'à sa fermeture."""
         while self.running:
             self.handle_events()
             self.update()
@@ -28,6 +30,7 @@ class GameController:
             self.clock.tick(FPS)
 
     def handle_events(self) -> None:
+        """Récupère les événements Pygame et les transmet aux gestionnaires."""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.quit()
@@ -36,7 +39,7 @@ class GameController:
                 self.handle_keydown(event.key)
 
     def handle_keydown(self, key: int) -> None:
-
+        """Distribue une touche pressée selon l'écran actuellement affiché."""
         state = self.model.state
 
         if state == GameState.MENU:
@@ -50,6 +53,7 @@ class GameController:
                 self.model.state = GameState.MENU
 
     def handle_menu_key(self, key: int) -> None:
+        """Gère la navigation et la validation des options du menu principal."""
         if key in (pygame.K_UP, pygame.K_z, pygame.K_w):
             self.model.select_previous_menu_option()  # on monte dans les options
         elif key in (pygame.K_DOWN, pygame.K_s):
@@ -66,6 +70,7 @@ class GameController:
             self.quit()  # fermer le jeu
 
     def handle_select_circuit_key(self, key: int) -> None:
+        """Gère la navigation dans la sélection des circuits."""
         if key == pygame.K_UP or key == pygame.K_z or key == pygame.K_w:
             self.model.select_previous_circuit()
         elif key == pygame.K_DOWN or key == pygame.K_s:
@@ -77,6 +82,7 @@ class GameController:
             self.model.state = GameState.MENU
 
     def handle_select_laps_key(self, key: int) -> None:
+        """Gère le choix du nombre de tours et le lancement de la course."""
         if key in (pygame.K_UP, pygame.K_z, pygame.K_w, pygame.K_RIGHT):
             self.model.select_next_laps()
         elif key in (pygame.K_DOWN, pygame.K_s, pygame.K_LEFT):
@@ -84,11 +90,11 @@ class GameController:
         elif key == pygame.K_RETURN:
             self.model.load_circuit()
             self.model.state = GameState.RACING
-            print("Course lancée sur le circuit sélectionné !")
         elif key == pygame.K_ESCAPE:
             self.model.state = GameState.SELECT_CIRCUIT
 
     def update(self) -> None:
+        """Applique les entrées des joueurs et met à jour la course."""
         if self.model.state != GameState.RACING:
             return
 
@@ -113,9 +119,11 @@ class GameController:
             car.turn_right()
 
     def render(self) -> None:
+        """Demande à la vue de dessiner l'état courant du modèle."""
         self.view.draw(self.model)
 
     def quit(self) -> None:
+        """Arrête le jeu et ferme proprement Pygame."""
         self.running = False
         pygame.quit()
         sys.exit()

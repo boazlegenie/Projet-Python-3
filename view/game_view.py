@@ -11,8 +11,10 @@ from model.game_model import GameModel
 
 
 class GameView:
+    """Dessine les écrans du jeu à partir de l'état du modèle."""
 
     def __init__(self, screen: pygame.Surface):
+        """Prépare la surface d'affichage, les ressources et la police."""
         self.screen = screen
         self.font = pygame.font.SysFont("Arial", 24)
         background_path = Path(__file__).resolve().parent.parent / "Fond du menu.webp" #2
@@ -28,6 +30,7 @@ class GameView:
         self.menu_logo = pygame.transform.smoothscale(logo_image, (logo_width, logo_height))
 
     def draw(self, model: GameModel) -> None:
+        """Affiche l'écran correspondant à l'état courant du jeu."""
         self.screen.fill(COLOR_BG)
         if model.state == GameState.MENU:
             self._draw_menu(model)
@@ -77,6 +80,7 @@ class GameView:
         self.screen.blit(info, info.get_rect(center=(cx, WINDOW_HEIGHT - 80)))
 
     def _draw_select_laps(self, model: GameModel) -> None:
+        """Affiche l'écran de sélection du nombre de tours."""
         cx = WINDOW_WIDTH // 2
         self.screen.blit(self.menu_background, (0, 0))
         self.screen.blit(
@@ -100,6 +104,7 @@ class GameView:
         self.screen.blit(info, info.get_rect(center=(cx, WINDOW_HEIGHT - 80)))
 
     def _draw_menu(self, model: GameModel) -> None:
+        """Affiche le menu principal et met en évidence l'option choisie."""
         cx = WINDOW_WIDTH // 2
 
         self.screen.blit(self.menu_background, (0, 0)) #3
@@ -134,6 +139,7 @@ class GameView:
         self.screen.blit(info, info.get_rect(center=(cx, WINDOW_HEIGHT - 90)))
 
     def _draw_racing(self, model: GameModel) -> None:
+        """Affiche le circuit et les voitures pendant la course."""
         if model.circuit is None or model.car is None:
             return
 
@@ -153,6 +159,7 @@ class GameView:
             self.screen.blit(surf2, rect2)
 
     def _draw_victoire(self, model: GameModel) -> None:
+        """Affiche l'écran de victoire et le résultat de la course."""
         cx = WINDOW_WIDTH // 2
         self.screen.blit(self.menu_background, (0, 0))
         self.screen.blit(

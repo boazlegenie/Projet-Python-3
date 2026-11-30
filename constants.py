@@ -52,6 +52,7 @@ PLAYER_2_CAR_COLOR = (50, 120, 255)
 
 
 class GameState:
+    """Identifiants des différents écrans et états de la partie."""
     MENU = "menu"           # écran principal
     SELECT_CIRCUIT = "select_circuit"  # choix du circuit
     SELECT_LAPS = "select_laps"  # choix du nombre de tours
@@ -61,6 +62,7 @@ class GameState:
 
 
 class GameMode:
+    """Identifiants des modes de jeu disponibles."""
     SOLO = "solo"           # mode solo
     MULTIJOUEUR = "multijoueur"  # mode multijoueur
 

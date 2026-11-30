@@ -1,4 +1,3 @@
-# Kart-Engine v2.3
 import pygame
 
 # Actions possibles pour un joueur
@@ -27,6 +26,7 @@ class InputHandler:
     """Traduit l'état du clavier en actions de jeu pour un joueur donné."""
 
     def __init__(self):
+        """Associe les configurations de touches aux joueurs."""
         self.mappings = MAPPINGS
 
     def get_inputs(self, player: int = 1) -> dict:
