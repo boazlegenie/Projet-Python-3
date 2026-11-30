@@ -158,6 +158,44 @@ class GameView:
             surf2, rect2 = model.car2.get_rotated_sprite()
             self.screen.blit(surf2, rect2)
 
+        self._draw_lap_counter(model)
+
+    def _draw_lap_counter(self, model: GameModel) -> None:
+        """Affiche en bas à gauche le nombre de tours validés par chaque joueur."""
+        if model.circuit is None or model.car is None:
+            return
+
+        lap_counts = [
+            f"Joueur 1 : {model.circuit.laps.get(id(model.car), 0)} "
+            f"/ {model.laps_to_win} tours"
+        ]
+        if model.mode == GameMode.MULTIJOUEUR and model.car2 is not None:
+            lap_counts.append(
+                f"Joueur 2 : {model.circuit.laps.get(id(model.car2), 0)} "
+                f"/ {model.laps_to_win} tours"
+            )
+
+        text_surfaces = [
+            self.font.render(text, True, COLOR_TEXT) for text in lap_counts
+        ]
+        padding = 12
+        line_height = self.font.get_linesize()
+        panel_width = max(surface.get_width() for surface in text_surfaces) + 2 * padding
+        panel_height = len(text_surfaces) * line_height + 2 * padding
+        panel_rect = pygame.Rect(
+            12, WINDOW_HEIGHT - panel_height - 12, panel_width, panel_height
+        )
+
+        pygame.draw.rect(self.screen, COLOR_PANEL, panel_rect, border_radius=8)
+        pygame.draw.rect(
+            self.screen, COLOR_PANEL_BORDER, panel_rect, 2, border_radius=8
+        )
+        for index, surface in enumerate(text_surfaces):
+            self.screen.blit(
+                surface,
+                (panel_rect.x + padding, panel_rect.y + padding + index * line_height),
+            )
+
     def _draw_victoire(self, model: GameModel) -> None:
         """Affiche l'écran de victoire et le résultat de la course."""
         cx = WINDOW_WIDTH // 2
