@@ -1,4 +1,3 @@
-# Kart-Engine v2.3
 from model.road_tile import RoadTile
 from constants import TILE_SIZE, CHECKPOINT, FINISH, START_1, START_2
 
@@ -24,13 +23,13 @@ class Circuit:
         return count
 
     def get_tile(self, col: int, row: int) -> RoadTile | None:
-        """Retourne la case située sous les coordonnées pixels (px, py)."""
+        """Retourne la case en position (col, row), ou None hors de la grille."""
         if 0 <= row < self.rows and 0 <= col < self.cols:
             return self.grid[row][col]
         return None
 
     def get_tile_at_pixel(self, px: float, py: float) -> RoadTile | None:
-        """Retourne les coordonnées (col, row) du bloc de départ du joueur 1 ou 2."""
+        """Retourne la case sous le point (px, py) en pixels, ou None hors de la grille."""
         col = int(px // TILE_SIZE)
         row = int(py // TILE_SIZE)
         return self.get_tile(col, row)
@@ -55,14 +54,12 @@ class Circuit:
             pos = (tile.col, tile.row)
             if pos not in self.passed_checkpoints[car_id]:
                 self.passed_checkpoints[car_id].add(pos)
-                print("Checkpoint validé !")
         elif tile is not None and tile.tile_type == FINISH:
             car_id = id(car)
             passed = self.passed_checkpoints.get(car_id, set())
             if len(passed) == self.total_checkpoints and self.total_checkpoints > 0:
                 self.laps[car_id] = self.laps.get(car_id, 0) + 1
                 self.passed_checkpoints[car_id].clear()
-                print(f"Tour {self.laps[car_id]} terminé !")
                 return True
         return False
 

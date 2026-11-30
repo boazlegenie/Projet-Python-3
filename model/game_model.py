@@ -8,7 +8,7 @@ from model.road_tile import RoadTile
 
 
 class GameModel:
-    """Construit la grille du circuit sélectionné et place les voitures au départ."""
+    """Gère l'état global du jeu, le choix du circuit, les voitures et la progression."""
     def __init__(self):
         self.state: str = GameState.MENU
         self.mode: str = GameMode.SOLO      # mode sélectionné par défaut
@@ -55,6 +55,7 @@ class GameModel:
         self.laps_to_win = max(1, self.laps_to_win - 1)
 
     def load_circuit(self) -> None:
+        """Construit la grille du circuit sélectionné et place les voitures au départ."""
        # Circuit classique : Tracé Grand Prix (Route 0, Herbe 1, Boost 5, Arrivée 6, Checkpoints 7)
         layout = [
             [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
