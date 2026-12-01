@@ -48,20 +48,26 @@ Conformément aux consignes du projet, voici les usages qui ont été faits d'ou
 * **Aide à la phase de conception :** Oui.
 * **Membre 1(ASSANE):**
 * **Membre 2(BOAZ):**
-* **Membre 3(Xu):**
+* **Membre 3 (Xu) :** Utilisation de l'IA pour réfléchir à l'organisation des menus et des écrans du jeu.
+
 
 * **Écriture de code :** Oui.
 * **Membre 1(ASSANE):**
 * **Membre 2(BOAZ):**
-* **Membre 3(Xu):**
+* **Membre 3 (Xu) :** Aide à la création de certaines parties de Pygame.
+
 
 * **Débogage :** Oui.
 * **Membre 1(ASSANE):**
 * **Membre 2(BOAZ):**
-* **Membre 3(Xu):**
+* **Membre 3 (Xu) :** Aide à l'identification de problèmes de navigation et aide à la vérification des corrections.
+
 
 * **Écriture de commentaires et docstrings :** Oui (reformulation et ajout de docstrings normalisées).
+
+
 * **Dessin du diagramme de classes UML :** Non (non requis en filière CIMES).
+
 
 * **Autres usages :**
 * **Membre 1(ASSANE):**
