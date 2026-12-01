@@ -48,6 +48,10 @@ class GameController:
             self.handle_select_circuit_key(key)
         elif state == GameState.SELECT_LAPS:
             self.handle_select_laps_key(key)
+        elif state == GameState.RACING and key == pygame.K_ESCAPE:
+            self.model.state = GameState.PAUSE
+        elif state == GameState.PAUSE:
+            self.handle_pause_key(key)
         elif state == GameState.VICTOIRE:
             if key in (pygame.K_RETURN, pygame.K_ESCAPE):
                 self.model.state = GameState.MENU
@@ -92,6 +96,20 @@ class GameController:
             self.model.state = GameState.RACING
         elif key == pygame.K_ESCAPE:
             self.model.state = GameState.SELECT_CIRCUIT
+
+    def handle_pause_key(self, key: int) -> None:
+        """Gère la navigation et les choix du menu pause."""
+        if key in (pygame.K_UP, pygame.K_z, pygame.K_w):
+            self.model.select_previous_pause_option()
+        elif key in (pygame.K_DOWN, pygame.K_s):
+            self.model.select_next_pause_option()
+        elif key == pygame.K_ESCAPE:
+            self.model.state = GameState.RACING
+        elif key == pygame.K_RETURN:
+            if self.model.pause_index == 0:
+                self.model.state = GameState.RACING
+            else:
+                self.model.state = GameState.MENU
 
     def update(self) -> None:
         """Applique les entrées des joueurs et met à jour la course."""

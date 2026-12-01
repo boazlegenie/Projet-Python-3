@@ -57,6 +57,7 @@ class GameState:
     SELECT_CIRCUIT = "select_circuit"  # choix du circuit
     SELECT_LAPS = "select_laps"  # choix du nombre de tours
     RACING = "racing"       # partie en cours
+    PAUSE = "pause"         # menu de pause
     VICTOIRE = "victoire"   # course terminée
     
 

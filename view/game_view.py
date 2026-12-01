@@ -40,9 +40,42 @@ class GameView:
             self._draw_select_laps(model)
         elif model.state == GameState.RACING:
             self._draw_racing(model)
+        elif model.state == GameState.PAUSE:
+            self._draw_pause(model)
         elif model.state == GameState.VICTOIRE:
             self._draw_victoire(model)
         pygame.display.flip()
+
+    def _draw_pause(self, model: GameModel) -> None:
+        """Affiche le menu pause au-dessus de la course figée."""
+        self._draw_racing(model)
+        overlay = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+        overlay.fill((0, 0, 0, 180))
+        self.screen.blit(overlay, (0, 0))
+
+        cx = WINDOW_WIDTH // 2
+        title = self.font.render("PAUSE", True, COLOR_ACCENT)
+        self.screen.blit(title, title.get_rect(center=(cx, 250)))
+
+        options = ["REPRENDRE LE JEU", "QUITTEZ LA PARTIE"]
+        for index, label in enumerate(options):
+            rect = pygame.Rect(cx - 220, 330 + index * 80, 440, 54)
+            is_selected = index == model.pause_index
+            bg_color = COLOR_ACCENT if is_selected else COLOR_PANEL
+            text_color = (0, 0, 0) if is_selected else COLOR_TEXT
+            pygame.draw.rect(self.screen, bg_color, rect, border_radius=8)
+            pygame.draw.rect(
+                self.screen, COLOR_PANEL_BORDER, rect, 2, border_radius=8
+            )
+            text = self.font.render(label, True, text_color)
+            self.screen.blit(text, text.get_rect(center=rect.center))
+
+        info = self.font.render(
+            "Flèches : Choisir | Entrée : Valider | Échap : Reprendre",
+            True,
+            COLOR_TEXT,
+        )
+        self.screen.blit(info, info.get_rect(center=(cx, WINDOW_HEIGHT - 80)))
 
     def _draw_select_circuit(self, model: GameModel) -> None:
         """ L'interface de sélection des circuits """

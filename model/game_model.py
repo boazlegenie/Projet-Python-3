@@ -22,6 +22,7 @@ class GameModel:
         self.winner: int | None = None
 
         self.menu_index = 0                  # option du menu actuellement surlignée
+        self.pause_index = 0
 
         #Liste des circuits
         self.choix_circuits = ["Circuit classique", "Circuit 1", "Circuit 2"]
@@ -34,6 +35,14 @@ class GameModel:
     def select_previous_menu_option(self) -> None:
         """Déplace la sélection vers l'option précédente du menu."""
         self.menu_index = (self.menu_index - 1) % 3   # on revient à l'option précédente
+
+    def select_next_pause_option(self) -> None:
+        """Déplace la sélection vers l'option suivante du menu pause."""
+        self.pause_index = (self.pause_index + 1) % 2
+
+    def select_previous_pause_option(self) -> None:
+        """Déplace la sélection vers l'option précédente du menu pause."""
+        self.pause_index = (self.pause_index - 1) % 2
 
     def get_selected_menu_mode(self) -> str:
         """Retourne le mode associé à l'option de menu sélectionnée."""
