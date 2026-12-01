@@ -1,5 +1,5 @@
 from constants import (
-    GameState, GameMode, GRID_ROWS, GRID_COLS, VOID, CHECKPOINT, TILE_SIZE,
+    GameState, GameMode, VOID, CHECKPOINT, TILE_SIZE,
     PLAYER_1_CAR_COLOR, PLAYER_2_CAR_COLOR,
 )
 from model.car import Car
@@ -104,7 +104,7 @@ class GameModel:
             
         elif self.index_circuit == 2:
             # Circuit 2 : Piste au-dessus du Vide (4) avec Glace (3), Boosts (5) et 2 Checkpoints (7)
-           layout = [
+            layout = [
                 [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
                 [4, 0, 0, 0, 5, 0, 0, 7, 0, 0, 0, 5, 0, 0, 0, 4],
                 [4, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 4],
@@ -185,4 +185,4 @@ class GameModel:
             )
 
         car.update(tile.friction, tile.speed_multiplier)
-        return self.circuit.check_checkpoint(car)
+        return self.circuit.check_checkpoint(car, self.laps_to_win)

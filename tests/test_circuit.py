@@ -81,6 +81,44 @@ def test_multiple_checkpoints_and_two_cars():
     # Voiture 2 (restée sur l'arrivée) ne doit pas bénéficier des checkpoints de Voiture 1
     circuit.check_checkpoint(car2)
     assert circuit.laps.get(id(car2), 0) == 0
+
+def test_checkpoint_colors_and_final_green():
+    cp1 = RoadTile(0, 0, constants.CHECKPOINT)
+    cp2 = RoadTile(1, 0, constants.CHECKPOINT)
+    finish = RoadTile(2, 0, constants.FINISH)
+    circuit = Circuit([[cp1, cp2, finish]])
+
+    car1 = Car(0, 0, color=constants.PLAYER_1_CAR_COLOR)
+    car2 = Car(1, 0, color=constants.PLAYER_2_CAR_COLOR)
+
+    # Tour 1 sur 2 : chaque checkpoint prend la couleur de la voiture
+    circuit.check_checkpoint(car1, laps_to_win=2)
+    assert cp1.checkpoint_color == constants.PLAYER_1_CAR_COLOR
+
+    car1.x = 1.5 * constants.TILE_SIZE
+    circuit.check_checkpoint(car1, laps_to_win=2)
+    assert cp2.checkpoint_color == constants.PLAYER_1_CAR_COLOR
+
+    # Fin du tour 1 : les checkpoints repassent en bleu cyan
+    car1.x = 2.5 * constants.TILE_SIZE
+    circuit.check_checkpoint(car1, laps_to_win=2)
+    assert cp1.checkpoint_color == (0, 200, 255)
+    assert cp2.checkpoint_color == (0, 200, 255)
+
+    # Dernier tour (tour 2 sur 2) : le dernier checkpoint validé reste en vert
+    car1.x = 0.5 * constants.TILE_SIZE
+    circuit.check_checkpoint(car1, laps_to_win=2)
+    assert cp1.checkpoint_color == constants.PLAYER_1_CAR_COLOR
+
+    car1.x = 1.5 * constants.TILE_SIZE
+    circuit.check_checkpoint(car1, laps_to_win=2)
+    assert cp2.checkpoint_color == (0, 220, 0)
+
+    # Fin de la course et passage d'une 2e voiture : le dernier checkpoint reste vert
+    car1.x = 2.5 * constants.TILE_SIZE
+    circuit.check_checkpoint(car1, laps_to_win=2)
+    circuit.check_checkpoint(car2, laps_to_win=2)
+    assert cp2.checkpoint_color == (0, 220, 0)
     
 if __name__ == "__main__":
     for name, func in list(globals().items()):

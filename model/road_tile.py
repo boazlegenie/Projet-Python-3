@@ -11,6 +11,8 @@ class RoadTile:
         self.row = row
         self.tile_type = tile_type 
         self.sprite: pygame.Surface | None = None
+        self.sprite: pygame.Surface | None = None
+        self.checkpoint_color: tuple[int, int, int] = (0, 200, 255)
         
         # Propriétés physiques de base (route)
         self.friction = 1.0           
@@ -32,6 +34,12 @@ class RoadTile:
         elif self.tile_type == constants.BOOST:
             self.friction = 1.0
             self.speed_multiplier = 2.0
+            
+    def set_checkpoint_color(self, color: tuple[int, int, int]) -> None:
+        """Change la couleur de bordure du checkpoint et force la mise à jour du sprite."""
+        if self.checkpoint_color != color:
+            self.checkpoint_color = color
+            self.sprite = None
 
     def get_sprite(self, tile_size: int = TILE_SIZE) -> pygame.Surface:
         """Génère (et met en cache) la surface Pygame correspondant au type de case."""
@@ -55,7 +63,7 @@ class RoadTile:
             pygame.draw.rect(surface, (0, 0, 0), (tile_size//2, tile_size//2, tile_size//2, tile_size//2))
         elif self.tile_type == constants.CHECKPOINT:
             surface.fill((80, 80, 90))
-            pygame.draw.rect(surface, (0, 200, 255), surface.get_rect(), 6)
+            pygame.draw.rect(surface, self.checkpoint_color, surface.get_rect(), 6)
             
         elif self.tile_type in (constants.START_1, constants.START_2):
             surface.fill((80, 80, 90))

@@ -11,7 +11,18 @@ class Circuit:
         self.cols = len(grid[0]) if grid else 0
         self.passed_checkpoints = {}    
         self.laps = {}
+        self.locked_checkpoints: set[tuple[int, int]] = set()
         self.total_checkpoints = self._count_checkpoints()
+      
+    def _reset_checkpoint_colors(self) -> None:
+        """Remet en bleu les checkpoints non verrouillés pour le tour suivant."""
+        for row in self.grid:
+            for tile in row:
+                if (
+                    tile.tile_type == CHECKPOINT
+                    and (tile.col, tile.row) not in self.locked_checkpoints
+                ):
+                    tile.set_checkpoint_color((0, 200, 255))
         
     def _count_checkpoints(self) -> int:
         """Compte le nombre total de cases de checkpoint présentes sur le circuit."""
@@ -43,8 +54,8 @@ class Circuit:
                     return (tile.col, tile.row)
         return (5, 9) if player == 1 else (4, 9)
     
-    def check_checkpoint(self, car) -> bool:
-        """Enregistre un checkpoint et indique si un tour vient d'être validé."""
+    def check_checkpoint(self, car, laps_to_win: int | None = None) -> bool:
+        """Enregistre un checkpoint, met à jour sa couleur et indique si un tour est validé."""
         tile = self.get_tile_at_pixel(car.x, car.y)
         if tile is not None and tile.tile_type == CHECKPOINT:
             car_id = id(car)
@@ -54,12 +65,26 @@ class Circuit:
             pos = (tile.col, tile.row)
             if pos not in self.passed_checkpoints[car_id]:
                 self.passed_checkpoints[car_id].add(pos)
+                is_last_lap = (
+                    laps_to_win is not None
+                    and self.laps.get(car_id, 0) == laps_to_win - 1
+                )
+                is_last_checkpoint = (
+                    len(self.passed_checkpoints[car_id]) == self.total_checkpoints
+                )
+                if is_last_lap and is_last_checkpoint:
+                    self.locked_checkpoints.add(pos)
+                    tile.set_checkpoint_color((0, 220, 0))
+                elif pos not in self.locked_checkpoints:
+                    tile.set_checkpoint_color(car.color)
         elif tile is not None and tile.tile_type == FINISH:
             car_id = id(car)
             passed = self.passed_checkpoints.get(car_id, set())
             if len(passed) == self.total_checkpoints and self.total_checkpoints > 0:
                 self.laps[car_id] = self.laps.get(car_id, 0) + 1
                 self.passed_checkpoints[car_id].clear()
+                if laps_to_win is None or self.laps[car_id] < laps_to_win:
+                    self._reset_checkpoint_colors()
                 return True
         return False
 
