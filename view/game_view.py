@@ -1,5 +1,4 @@
-# Kart-Engine v2.3
-from pathlib import Path #1
+from pathlib import Path
 
 import pygame
 from constants import (
@@ -17,7 +16,7 @@ class GameView:
         """Prépare la surface d'affichage, les ressources et la police."""
         self.screen = screen
         self.font = pygame.font.SysFont("Arial", 24)
-        background_path = Path(__file__).resolve().parent.parent / "Fond du menu.webp" #2
+        background_path = Path(__file__).resolve().parent.parent / "Fond du menu.webp"
         self.menu_background = pygame.transform.smoothscale(
             pygame.image.load(str(background_path)).convert(),
             (WINDOW_WIDTH, WINDOW_HEIGHT),
@@ -140,7 +139,7 @@ class GameView:
         """Affiche le menu principal et met en évidence l'option choisie."""
         cx = WINDOW_WIDTH // 2
 
-        self.screen.blit(self.menu_background, (0, 0)) #3
+        self.screen.blit(self.menu_background, (0, 0))
         self.screen.blit(
             self.menu_logo,
             (WINDOW_WIDTH - self.menu_logo.get_width() - 24, 20),
