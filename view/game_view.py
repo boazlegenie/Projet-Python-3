@@ -56,9 +56,13 @@ class GameView:
         title = self.font.render("PAUSE", True, COLOR_ACCENT)
         self.screen.blit(title, title.get_rect(center=(cx, 250)))
 
-        options = ["REPRENDRE LE JEU", "QUITTEZ LA PARTIE"]
+        options = [
+            "REPRENDRE LE JEU",
+            "RECOMMENCER LE JEU",
+            "QUITTER LE JEU",
+        ]
         for index, label in enumerate(options):
-            rect = pygame.Rect(cx - 220, 330 + index * 80, 440, 54)
+            rect = pygame.Rect(cx - 220, 303 + index * 70, 440, 54)
             is_selected = index == model.pause_index
             bg_color = COLOR_ACCENT if is_selected else COLOR_PANEL
             text_color = (0, 0, 0) if is_selected else COLOR_TEXT

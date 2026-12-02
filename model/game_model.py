@@ -38,11 +38,11 @@ class GameModel:
 
     def select_next_pause_option(self) -> None:
         """Déplace la sélection vers l'option suivante du menu pause."""
-        self.pause_index = (self.pause_index + 1) % 2
+        self.pause_index = (self.pause_index + 1) % 3
 
     def select_previous_pause_option(self) -> None:
         """Déplace la sélection vers l'option précédente du menu pause."""
-        self.pause_index = (self.pause_index - 1) % 2
+        self.pause_index = (self.pause_index - 1) % 3
 
     def get_selected_menu_mode(self) -> str:
         """Retourne le mode associé à l'option de menu sélectionnée."""

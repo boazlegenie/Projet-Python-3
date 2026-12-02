@@ -31,7 +31,7 @@ python -m pytest tests
 * **Joueur 1 :** `Z` / `W` (accélérer), `S` (freiner / reculer), `Q` / `A` (gauche), `D` (droite).
 * **Joueur 2 :** Flèches directionnelles (`Haut`, `Bas`, `Gauche`, `Droite`).
 * **Menus :** Flèches directionnelles et `Entrée` pour choisir le mode, le circuit et le nombre de tours.
-* **En course :** `Échap` ouvre le menu pause. Choisissez `REPRENDRE LE JEU` ou `QUITTEZ LA PARTIE` avec les flèches et validez avec `Entrée`. `Échap` reprend également directement la course.
+* **En course :** `Échap` ouvre le menu pause. Choisissez `REPRENDRE LE JEU`, `RECOMMENCER LE JEU` ou `QUITTER LE JEU` avec les flèches et validez avec `Entrée`. Recommencer relance la course sur le circuit sélectionné. `Échap` reprend également directement la course.
 
 ## Répartition des tâches (Groupe CIMES)
 

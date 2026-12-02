@@ -49,6 +49,7 @@ class GameController:
         elif state == GameState.SELECT_LAPS:
             self.handle_select_laps_key(key)
         elif state == GameState.RACING and key == pygame.K_ESCAPE:
+            self.model.pause_index = 0
             self.model.state = GameState.PAUSE
         elif state == GameState.PAUSE:
             self.handle_pause_key(key)
@@ -108,7 +109,10 @@ class GameController:
         elif key == pygame.K_RETURN:
             if self.model.pause_index == 0:
                 self.model.state = GameState.RACING
-            else:
+            elif self.model.pause_index == 1:
+                self.model.load_circuit()
+                self.model.state = GameState.RACING
+            elif self.model.pause_index == 2:
                 self.model.state = GameState.MENU
 
     def update(self) -> None:
