@@ -47,19 +47,26 @@ Conformément aux consignes du projet, voici les usages qui ont été faits d'ou
 * **Traduire ou expliquer le sujet :** Oui (vérification des consignes et du barème).
 * **Aide à la phase de conception :** Oui.
 * **Membre 1(ASSANE):**
-* **Membre 2(BOAZ):**
+
+
+* **Membre 2(BOAZ):** Aide à la structuration des classes `RoadTile` et `Circuit`, au choix des propriétés physiques des terrains et au placement des points de passage pour empêcher les raccourcis.
+
 * **Membre 3 (Xu) :** Utilisation de l'IA pour réfléchir à l'organisation des menus et des écrans du jeu.
 
 
 * **Écriture de code :** Oui.
 * **Membre 1(ASSANE):**
-* **Membre 2(BOAZ):**
+
+* **Membre 2(BOAZ):**Aide à l'implémentation de la gestion des checkpoints (validation des tours, changement de couleur selon la voiture et verrouillage en vert au dernier tour), des grilles de circuits dans `game_model.py` et des tests unitaires dans `tests/test_circuit.py`.
+
 * **Membre 3 (Xu) :** Aide à la création de certaines parties de Pygame.
 
 
 * **Débogage :** Oui.
 * **Membre 1(ASSANE):**
-* **Membre 2(BOAZ):**
+
+* **Membre 2(BOAZ):**Aide à l'identification et à la correction de bugs sur la physique des terrains (friction de la terre inférieure à l'herbe), au nettoyage des `print` de débogage et à la mise au point des tests unitaires.
+
 * **Membre 3 (Xu) :** Aide à l'identification de problèmes de navigation et aide à la vérification des corrections.
 
 
@@ -71,6 +78,9 @@ Conformément aux consignes du projet, voici les usages qui ont été faits d'ou
 
 * **Autres usages :**
 * **Membre 1(ASSANE):**
-* **Membre 2(BOAZ):**
+
+* **Membre 2(BOAZ):**Aide à l'utilisation de Git et GitHub (synchronisation de branche, fusions, gestion des commits) et vérification de la qualité du code avant le rendu.
+
+
 * **Membre 3(Xu):** Génération d'une image de course de voiture et aide à l'importation de la bibliothèque de chemins pour l'afficher en décoration de fond.
  
