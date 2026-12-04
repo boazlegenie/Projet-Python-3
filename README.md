@@ -47,7 +47,7 @@ Conformément aux consignes du projet, voici les usages qui ont été faits d'ou
 
 * **Traduire ou expliquer le sujet :** Oui (vérification des consignes et du barème).
 * **Aide à la phase de conception :** Oui.
-* **Membre 1(ASSANE):**
+* **Membre 1(ASSANE):** Utilisation de Claude pour m'aider à choisir le modèle physique de la voiture : vitesse sous forme de vecteur (avant / latérale), braquage progressif, modèle « bicyclette » (rayon de virage lié à l'empattement), dérapage quand la vitesse latérale dépasse l'adhérence du terrain.
 
 
 * **Membre 2(BOAZ):** Aide à la structuration des classes `RoadTile` et `Circuit`, au choix des propriétés physiques des terrains et au placement des points de passage pour empêcher les raccourcis.
@@ -56,7 +56,7 @@ Conformément aux consignes du projet, voici les usages qui ont été faits d'ou
 
 
 * **Écriture de code :** Oui.
-* **Membre 1(ASSANE):**
+* **Membre 1(ASSANE):** Le code de `model/car.py` (braquage, dérapage, boost, réapparition), les constantes de dynamique de `constants.py` et les tests `tests/test_car.py` ont été écrits avec l'aide de Claude, puis relus, testés en jeu et intégrés au projet par moi.
 
 * **Membre 2(BOAZ):** Aide à l'implémentation de la gestion des checkpoints (validation des tours, changement de couleur selon la voiture et verrouillage en vert au dernier tour), des grilles de circuits dans `game_model.py` et des tests unitaires dans `tests/test_circuit.py`.
 
@@ -64,7 +64,7 @@ Conformément aux consignes du projet, voici les usages qui ont été faits d'ou
 
 
 * **Débogage :** Oui.
-* **Membre 1(ASSANE):**
+* **Membre 1(ASSANE):** Problèmes repérés en jouant (sens de départ des voitures, boost qui repoussait la voiture en marche arrière), puis cause identifiée et corrigée avec l'aide de Claude ; réglage du braquage pour les pistes larges d'une case et vérification globale du projet avec Claude avant le rendu.
 
 * **Membre 2(BOAZ):** Aide à l'identification et à la correction de bugs sur la physique des terrains (friction de la terre inférieure à l'herbe), au nettoyage des `print` de débogage et à la mise au point des tests unitaires.
 
@@ -78,7 +78,7 @@ Conformément aux consignes du projet, voici les usages qui ont été faits d'ou
 
 
 * **Autres usages :**
-* **Membre 1(ASSANE):**
+* **Membre 1(ASSANE):** Aide de Claude pour Git (résolution d'un conflit lors d'un pull, nettoyage du dépôt, recherche de l'origine d'un contributeur « Copilot » affiché sur GitHub).
 
 * **Membre 2(BOAZ):** Aide à l'utilisation de Git et GitHub (synchronisation de branche, fusions, gestion des commits) et vérification de la qualité du code avant le rendu.
 
