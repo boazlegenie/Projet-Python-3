@@ -20,9 +20,10 @@ Depuis la racine du projet, lancez le jeu avec :
 python main.py
 ```
 
-Pour exécuter les tests unitaires :
+Pour exécuter les tests unitaires, installez d'abord `pytest` (une seule fois), puis lancez les tests :
 
 ```bash
+pip install pytest
 python -m pytest tests
 ```
 
